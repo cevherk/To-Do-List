@@ -1,0 +1,19 @@
+---
+- !ruby/object:Item
+  content: Başlayalım bakalım
+  date: 2020-10-04 14:56:59.255205600 +03:00
+- !ruby/object:Item
+  content: Devam edek
+  date: 2020-10-04 14:57:08.312594500 +03:00
+- !ruby/object:Item
+  content: Biraz daha
+  date: 2020-10-04 14:57:14.125317500 +03:00
+- !ruby/object:Item
+  content: Gave over!
+  date: 2020-10-04 14:57:22.951751600 +03:00
+- !ruby/object:Item
+  content: No way!
+  date: 2020-10-04 14:57:37.924733800 +03:00
+- !ruby/object:Item
+  content: See U
+  date: 2020-10-04 14:57:45.051828900 +03:00
