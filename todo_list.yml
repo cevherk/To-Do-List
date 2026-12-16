@@ -17,3 +17,9 @@
 - !ruby/object:Item
   content: See U
   date: 2020-10-04 14:57:45.051828900 +03:00
+- !ruby/object:Item
+  content: Görev içeriği
+  date: 2026-12-16 13:19:20.844898000 +03:00
+- !ruby/object:Item
+  content: Görev içeriği
+  date: 2026-12-16 13:21:01.984628000 +03:00

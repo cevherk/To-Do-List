@@ -1,6 +1,8 @@
 require 'yaml'
 
 class TodoList
+  FILE_PATH = 'todo_list.yml'
+
   attr_reader :items
 
   def initialize
@@ -8,30 +10,27 @@ class TodoList
   end
 
   def add_item(content)
-    @items << Item.new(content)
-    save
-    @items.last
-  end
+    raise ArgumentError, 'Content cannot be empty' if content.nil? || content.strip.empty?
 
-  def index 
-    @items.index
-  end  
+    item = Item.new(content.strip)
+    @items << item
+    save
+    item
+  end
 
   private
 
   def save
-    File.open("todo_list.yml", "w") { |file| file.write(@items.to_yaml) }
+    File.write(FILE_PATH, @items.to_yaml)
   end
 
   def load
-    if File.exist?('todo_list.yml') && YAML.load(File.read('todo_list.yml'))
-      @items = YAML.load(File.read('todo_list.yml'))
-
+    if File.exist?(FILE_PATH)
+      data = YAML.safe_load(File.read(FILE_PATH), permitted_classes: [Item, Time])
+      @items = data.is_a?(Array) ? data : []
     else
-      @items = Array.new
+      @items = []
     end
-
-    @items
   end
 end
 
@@ -42,20 +41,39 @@ class Item
     @content = content
     @date = Time.now
   end
+
+  def to_s
+    formatted_date = @date.respond_to?(:strftime) ? @date.strftime('%Y-%m-%d %H:%M') : @date.to_s
+    "#{@content} (#{formatted_date})"
+  end
 end
 
 todo_list = TodoList.new
 command = ARGV[0]
 
-if command == '-a'
-  item = todo_list.add_item(ARGV[1])
-  puts "#{item.content} was added the todo list"
-end
+case command
+when '-a'
+  content = ARGV[1]
+  if content.nil? || content.strip.empty?
+    puts 'Error: Please provide a task content.'
+    puts 'Usage: ruby todo_list.rb -a "Content"'
+    exit 1
+  end
 
-if command == '-l'
-  index = YAML.load(File.read('todo_list.yml'))
-  puts "#{index}"
-
+  item = todo_list.add_item(content)
+  puts "#{item.content} was added to the todo list"
+when '-l'
+  if todo_list.items.empty?
+    puts 'Todo list is empty'
+  else
+    todo_list.items.each_with_index do |item, index|
+      puts "#{index + 1}. #{item}"
+    end
+  end
 else
   puts 'Undefined command'
+  puts 'Usage:'
+  puts '  ruby todo_list.rb -a "Content"  # Add a new item'
+  puts '  ruby todo_list.rb -l            # List all items'
+  exit 1
 end
